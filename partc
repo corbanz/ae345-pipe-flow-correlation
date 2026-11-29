@@ -1,0 +1,55 @@
+"""
+Corban Zabroski
+Project 1
+11/29/26
+AE345
+Part C
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+ 
+# Data from part (a)
+Re = np.array([4.01e3, 6.68e3, 9.97e3, 2.00e4, 3.81e4, 5.80e4, 8.00e4, 9.85e4])   # rho*V*D/mu
+Pi1 = np.array([0.0195, 0.0175, 0.0155, 0.0132, 0.0113, 0.0101, 0.00939, 0.00893])  # D*dp_l/(rho*V^2)
+ 
+# Power-law fit
+n, logA = np.polyfit(np.log10(Re), np.log10(Pi1), 1)
+A = 10**logA
+ 
+# R^2
+pred = logA + n * np.log10(Re)
+R2 = 1 - np.sum((np.log10(Pi1) - pred)**2) / np.sum((np.log10(Pi1) - np.mean(np.log10(Pi1)))**2)
+ 
+print(f"A = {A:.4f}")
+print(f"n = {n:.4f}")
+print(f"R^2 = {R2:.4f}")
+print(f"Fit: D*dp_l/(rho*V^2) = {A:.3f} * Re^({n:.3f})")
+ 
+# Plot data with fit
+Re_fit = np.linspace(Re.min(), Re.max(), 200)
+Pi1_fit = A * Re_fit**n
+label = rf"Fit: $\Pi_1 = {A:.3f}\,Re^{{{n:.3f}}}$"
+ 
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ 
+ax1.plot(Re, Pi1, "o", label="Data")
+ax1.plot(Re_fit, Pi1_fit, "-", label=label)
+ax1.set_xlabel(r"$Re = \rho V D / \mu$")
+ax1.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
+ax1.set_title("(a)")
+ax1.grid(True)
+ax1.legend()
+ 
+ax2.loglog(Re, Pi1, "o", label="Data")
+ax2.loglog(Re_fit, Pi1_fit, "-", label=label)
+ax2.set_xlabel(r"$Re = \rho V D / \mu$")
+ax2.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
+ax2.set_title("(b)")
+ax2.grid(True, which="both")
+ax2.legend()
+ 
+fig.suptitle("Figure E7.4 with curve fit")
+plt.tight_layout()
+plt.savefig("figure_E7_4_fit.png", dpi=200)
+plt.show()
