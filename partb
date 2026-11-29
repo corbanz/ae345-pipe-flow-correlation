@@ -1,0 +1,34 @@
+"""
+Corban Zabroski
+Project 1
+11/29/26
+AE345
+Part B and C
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+ 
+# Data from part (a)
+Re = np.array([4.01e3, 6.68e3, 9.97e3, 2.00e4, 3.81e4, 5.80e4, 8.00e4, 9.85e4])   # rho*V*D/mu
+Pi1 = np.array([0.0195, 0.0175, 0.0155, 0.0132, 0.0113, 0.0101, 0.00939, 0.00893])  # D*dp_l/(rho*V^2)
+ 
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+ 
+# (a) linear axes
+ax1.plot(Re, Pi1, "o-")
+ax1.set_xlabel(r"$Re = \rho V D / \mu$")
+ax1.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
+ax1.set_title("(a)")
+ax1.grid(True)
+ 
+# (b) log-log axes
+ax2.loglog(Re, Pi1, "o-")
+ax2.set_xlabel(r"$Re = \rho V D / \mu$")
+ax2.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
+ax2.set_title("(b)")
+ax2.grid(True, which="both")
+ 
+fig.suptitle("Figure E7.4")
+plt.tight_layout()
+plt.savefig("figure_E7_4.png", dpi=200)
+plt.show()
