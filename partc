@@ -5,7 +5,6 @@ Project 1
 AE345
 Part C
 """
-
 import numpy as np
 import matplotlib.pyplot as plt
  
@@ -13,11 +12,11 @@ import matplotlib.pyplot as plt
 Re = np.array([4.01e3, 6.68e3, 9.97e3, 2.00e4, 3.81e4, 5.80e4, 8.00e4, 9.85e4])   # rho*V*D/mu
 Pi1 = np.array([0.0195, 0.0175, 0.0155, 0.0132, 0.0113, 0.0101, 0.00939, 0.00893])  # D*dp_l/(rho*V^2)
  
-# Power-law fit
+# Power-law fit Pi1 = A*Re^n  ->  log(Pi1) = log(A) + n*log(Re)  (straight line on log-log axes)
 n, logA = np.polyfit(np.log10(Re), np.log10(Pi1), 1)
 A = 10**logA
  
-# R^2
+# R^2 of the straight-line fit in log-log space
 pred = logA + n * np.log10(Re)
 R2 = 1 - np.sum((np.log10(Pi1) - pred)**2) / np.sum((np.log10(Pi1) - np.mean(np.log10(Pi1)))**2)
  
@@ -37,7 +36,7 @@ ax1.plot(Re, Pi1, "o", label="Data")
 ax1.plot(Re_fit, Pi1_fit, "-", label=label)
 ax1.set_xlabel(r"$Re = \rho V D / \mu$")
 ax1.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
-ax1.set_title("(a)")
+ax1.set_title(r"(a) $D \Delta p_\ell / \rho V^2$ vs. $Re$ with curve fit (linear axes)")
 ax1.grid(True)
 ax1.legend()
  
@@ -45,7 +44,7 @@ ax2.loglog(Re, Pi1, "o", label="Data")
 ax2.loglog(Re_fit, Pi1_fit, "-", label=label)
 ax2.set_xlabel(r"$Re = \rho V D / \mu$")
 ax2.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
-ax2.set_title("(b)")
+ax2.set_title(r"(b) $D \Delta p_\ell / \rho V^2$ vs. $Re$ with curve fit (log-log axes)")
 ax2.grid(True, which="both")
 ax2.legend()
  

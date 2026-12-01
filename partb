@@ -3,7 +3,7 @@ Corban Zabroski
 Project 1
 11/29/26
 AE345
-Part B and C
+Part B
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -18,14 +18,14 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 ax1.plot(Re, Pi1, "o-")
 ax1.set_xlabel(r"$Re = \rho V D / \mu$")
 ax1.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
-ax1.set_title("(a)")
+ax1.set_title(r"(a) $D \Delta p_\ell / \rho V^2$ vs. $Re$ (linear axes)")
 ax1.grid(True)
  
 # (b) log-log axes
 ax2.loglog(Re, Pi1, "o-")
 ax2.set_xlabel(r"$Re = \rho V D / \mu$")
 ax2.set_ylabel(r"$D \Delta p_\ell / \rho V^2$")
-ax2.set_title("(b)")
+ax2.set_title(r"(b) $D \Delta p_\ell / \rho V^2$ vs. $Re$ (log-log axes)")
 ax2.grid(True, which="both")
  
 fig.suptitle("Figure E7.4")
