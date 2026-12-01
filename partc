@@ -4,6 +4,10 @@ Project 1
 11/29/26
 AE345
 Part C
+
+TO RUN YOU MUST: pip install numpy matplotlib
+TO RUN YOU MUST HAVE NUMPY AND MATPLOTLIB
+TO RUN YOU MUST HAVE PYTHON 3
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,7 +16,7 @@ import matplotlib.pyplot as plt
 Re = np.array([4.01e3, 6.68e3, 9.97e3, 2.00e4, 3.81e4, 5.80e4, 8.00e4, 9.85e4])   # rho*V*D/mu
 Pi1 = np.array([0.0195, 0.0175, 0.0155, 0.0132, 0.0113, 0.0101, 0.00939, 0.00893])  # D*dp_l/(rho*V^2)
  
-# Power-law fit Pi1 = A*Re^n  ->  log(Pi1) = log(A) + n*log(Re)  (straight line on log-log axes)
+# Power-law fit
 n, logA = np.polyfit(np.log10(Re), np.log10(Pi1), 1)
 A = 10**logA
  
